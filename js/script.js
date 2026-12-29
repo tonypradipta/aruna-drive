@@ -128,8 +128,8 @@ if (window.gsap && window.ScrollTrigger && !tenang) {
     if (window.SplitText) { const s = SplitText.create('.kata > p', { type: 'words' }); gsap.fromTo(s.words, { opacity: .14 }, { opacity: 1, ease: 'none', stagger: .08, scrollTrigger: { trigger: '.kata > p', start: 'top 80%', end: 'bottom 52%', scrub: true } }); }
     gsap.from('.angka div', { x: -110, opacity: 0, duration: 1.1, ease: 'power3.out', stagger: .12, scrollTrigger: { trigger: '.angka', ...balik(90) } });
 
-    // spesifikasi: ikon terisi satu per satu, saklar menyala dari kiri
-    pasang('.spek', s => { const tl = gsap.timeline({ scrollTrigger: { trigger: s, ...balik(84) }, delay: .15 }); $$('.unit', s).forEach(u => tl.from(u.children, { opacity: .12, x: -14, duration: .4, ease: 'power2.out', stagger: .06 }, 0)); tl.from($$('.saklar b', s), { x: -46, opacity: 0, duration: .7, ease: 'power3.out', stagger: .12 }, .2); });
+    // kartu mobil: pelat harga meluncur masuk, lalu spesifikasi menyusul satu per satu
+    pasang('.mobil', m => gsap.timeline({ scrollTrigger: { trigger: $('.harga', m), ...balik(88) } }).from($('.harga', m), { xPercent: 101, duration: .8, ease: 'power4.out' }).from($$('.spek > div', m), { x: -22, opacity: 0, duration: .5, ease: 'power2.out', stagger: .07 }, .2));
 
     // kartu: masuk dari kiri mengikuti gulir, fotonya terbuka dari kiri ke kanan. Kartu kedua dalam baris menyusul.
     mm.add({ lebar, sempit: '(max-width: 700px)' }, c => {
